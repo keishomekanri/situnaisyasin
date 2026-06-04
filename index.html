@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>入居時室内傷等確認シート（株式会社ケイズホーム宛）</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Kiwi+Maru:wght@400;500&family=Noto+Sans+JP:wght@400;500;700&display=swap');
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            background-color: #f3f8f6;
+        }
+        .title-font {
+            font-family: 'Kiwi Maru', 'Noto Sans JP', sans-serif;
+        }
+        /* ふんわりとしたアニメーション */
+        .fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="text-gray-800 min-h-screen pb-16">
+
+    <!-- ヘッダー -->
+    <header class="bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-md relative overflow-hidden">
+        <!-- 背景の薄い円形グラフィック -->
+        <div class="absolute -top-10 -left-10 w-40 h-40 bg-white/10 rounded-full blur-xl"></div>
+        <div class="absolute -bottom-10 -right-10 w-52 h-52 bg-emerald-500/20 rounded-full blur-2xl"></div>
+
+        <div class="max-w-4xl mx-auto px-4 py-6 flex flex-col md:flex-row items-center justify-between gap-4 relative z-10">
+            <div class="flex items-center gap-4">
+                <!-- 親しみやすい家とカメラ・書類のイラスト (SVG) -->
+                <div class="bg-white/10 p-2.5 rounded-2xl border border-white/20 shadow-inner">
+                    <svg class="w-12 h-12 text-emerald-100" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- 家の本体 -->
+                        <path d="M12 52V28L32 12L52 28V52H12Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        <!-- ドア -->
+                        <path d="M26 52V38H38V52" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        <!-- 窓 -->
+                        <rect x="26" y="22" width="12" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>
+                        <!-- チェックシートのペン -->
+                        <path d="M42 42L54 30M54 30L58 34M54 30L46 38" stroke="#fef08a" stroke-width="3" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="bg-yellow-400 text-emerald-950 text-[10px] px-2 py-0.5 rounded-full font-bold uppercase tracking-wider">ケイズホーム管理窓口 提出用</span>
+                    <h1 class="text-2xl font-bold title-font tracking-wide mt-1">入居時室内傷等確認シート</h1>
+                    <p class="text-xs text-emerald-100 mt-1">スマホで撮って情報を入力、そのままケイズホームへメール報告！</p>
+                </div>
+            </div>
+            <span class="bg-emerald-700/60 backdrop-blur-sm text-emerald-100 text-xs px-3.5 py-2 rounded-full font-semibold border border-emerald-400 flex items-center gap-1.5 shadow-sm">
+                <i class="fa-solid fa-camera text-sm"></i> スマホ対応・カメラ連動
+            </span>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-4 mt-6">
+        
+        <!-- 説明・案内パネル -->
+        <div class="bg-white rounded-2xl p-5 md:p-6 shadow-sm border border-emerald-100 mb-6">
+            <div class="flex flex-col justify-between">
+                <div>
+                    <h2 class="text-lg font-bold text-emerald-800 flex items-center gap-2 mb-3">
+                        <i class="fa-solid fa-circle-info"></i> ご利用手順
+                    </h2>
+                    <ol class="text-sm text-gray-600 space-y-3 pl-1">
+                        <li class="flex items-start gap-2">
+                            <span class="bg-emerald-100 text-emerald-800 font-bold rounded-full w-5 h-5 flex items-center justify-center text-xs shrink-0 mt-0.5">1</span>
+                            <span><strong>物件名・号室・ご契約者名</strong>を入力します。</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="bg-emerald-100 text-emerald-800 font-bold rounded-full w-5 h-5 flex items-center justify-center text-xs shrink-0 mt-0.5">2</span>
+                            <span>傷や不具合がある場所を選び、カメラで<strong>写真を撮影・添付</strong>してリストに追加します。</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="bg-emerald-100 text-emerald-800 font-bold rounded-full w-5 h-5 flex items-center justify-center text-xs shrink-0 mt-0.5">3</span>
+                            <span>すべての傷箇所を登録したら、一番下の<strong>「報告メールを作成する」</strong>ボタンを押します。</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="bg-emerald-100 text-emerald-800 font-bold rounded-full w-5 h-5 flex items-center justify-center text-xs shrink-0 mt-0.5">4</span>
+                            <span>メール起動後、<strong>件名や本文は書き換えず</strong>、撮影した写真を手動で添付してそのまま送信します。</span>
+                        </li>
+                    </ol>
+                </div>
+                
+                <div class="bg-amber-50 rounded-xl p-3 border border-amber-200 mt-4 flex items-start gap-2">
+                    <i class="fa-solid fa-triangle-exclamation text-amber-600 mt-0.5 shrink-0"></i>
+                    <p class="text-xs text-amber-800 leading-relaxed font-medium">
+                        自動生成される<strong>メール件名は絶対に触らずに</strong>送信してください。管理スタッフがスムーズに確認するために必要となります。
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 基本情報入力フォーム -->
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 mb-6 relative">
+            <!-- デコレーション用イラスト (SVG: 書類) -->
+            <div class="absolute top-6 right-6 text-emerald-500/10 pointer-events-none hidden sm:block">
+                <svg class="w-16 h-16" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
+                </svg>
+            </div>
+
+            <h3 class="text-lg font-bold text-gray-800 border-b border-gray-100 pb-3 mb-4 flex items-center gap-2">
+                <i class="fa-solid fa-file-invoice text-emerald-500"></i>
+                <span>1. 物件・ご契約者情報</span>
+            </h3>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1.5">
+                        物件名 <span class="text-red-500 text-xs">必須</span>
+                    </label>
+                    <input type="text" id="propName" placeholder="例：ケイズハイツ板宿" class="w-full px-3.5 py-2.5 bg-gray-50/50 border border-gray-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:bg-white focus:border-emerald-500 outline-none transition font-medium">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1.5">
+                        号室 <span class="text-red-500 text-xs">必須</span>
+                    </label>
+                    <input type="text" id="roomNo" placeholder="例：302" class="w-full px-3.5 py-2.5 bg-gray-50/50 border border-gray-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:bg-white focus:border-emerald-500 outline-none transition font-medium">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1.5">
+                        ご契約者名 <span class="text-red-500 text-xs">必須</span>
+                    </label>
+                    <input type="text" id="contractor" placeholder="例：山田 太郎" class="w-full px-3.5 py-2.5 bg-gray-50/50 border border-gray-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:bg-white focus:border-emerald-500 outline-none transition font-medium">
+                </div>
+            </div>
+            <!-- 送信先メールアドレス（s-gotoh@keishome.co.jp）は非表示（システム裏側で固定送信） -->
+        </div>
+
+        <!-- 傷・汚れ不具合登録フォーム -->
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 mb-6 relative">
+            <!-- デコレーション用イラスト (SVG: カメラ・虫眼鏡) -->
+            <div class="absolute top-6 right-6 text-emerald-500/10 pointer-events-none hidden sm:block">
+                <svg class="w-16 h-16" fill="currentColor" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="3.2"/>
+                    <path d="M9 2L7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/>
+                </svg>
+            </div>
+
+            <h3 class="text-lg font-bold text-gray-800 border-b border-gray-100 pb-3 mb-4 flex items-center gap-2">
+                <i class="fa-solid fa-camera-retro text-emerald-500"></i>
+                <span>2. 不具合箇所の撮影・登録</span>
+            </h3>
+
+            <div class="space-y-4">
+                <!-- 場所選択 -->
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">確認した場所</label>
+                    <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2" id="locationContainer">
+                        <button type="button" onclick="selectLocation('玄関')" class="loc-btn py-2 text-sm bg-gray-50 border border-gray-200 rounded-xl hover:bg-emerald-50 hover:border-emerald-300 transition text-center font-medium">玄関</button>
+                        <button type="button" onclick="selectLocation('廊下')" class="loc-btn py-2 text-sm bg-gray-50 border border-gray-200 rounded-xl hover:bg-emerald-50 hover:border-emerald-300 transition text-center font-medium">廊下</button>
+                        <button type="button" onclick="selectLocation('リビング')" class="loc-btn py-2 text-sm bg-gray-50 border border-gray-200 rounded-xl hover:bg-emerald-50 hover:border-emerald-300 transition text-center font-medium">リビング</button>
+                        <button type="button" onclick="selectLocation('キッチン')" class="loc-btn py-2 text-sm bg-gray-50 border border-gray-200 rounded-xl hover:bg-emerald-50 hover:border-emerald-300 transition text-center font-medium">キッチン</button>
+                        <button type="button" onclick="selectLocation('洋室')" class="loc-btn py-2 text-sm bg-gray-50 border border-gray-200 rounded-xl hover:bg-emerald-50 hover:border-emerald-300 transition text-center font-medium">洋室</button>
+                        <button type="button" onclick="selectLocation('和室')" class="loc-btn py-2 text-sm bg-gray-50 border border-gray-200 rounded-xl hover:bg-emerald-50 hover:border-emerald-300 transition text-center font-medium">和室</button>
+                        <button type="button" onclick="selectLocation('洗面所')" class="loc-btn py-2 text-sm bg-gray-50 border border-gray-200 rounded-xl hover:bg-emerald-50 hover:border-emerald-300 transition text-center font-medium">洗面所</button>
+                        <button type="button" onclick="selectLocation('浴室')" class="loc-btn py-2 text-sm bg-gray-50 border border-gray-200 rounded-xl hover:bg-emerald-50 hover:border-emerald-300 transition text-center font-medium">浴室</button>
+                        <button type="button" onclick="selectLocation('トイレ')" class="loc-btn py-2 text-sm bg-gray-50 border border-gray-200 rounded-xl hover:bg-emerald-50 hover:border-emerald-300 transition text-center font-medium">トイレ</button>
+                        <button type="button" onclick="selectLocation('バルコニー')" class="loc-btn py-2 text-sm bg-gray-50 border border-gray-200 rounded-xl hover:bg-emerald-50 hover:border-emerald-300 transition text-center font-medium">バルコニー</button>
+                        <button type="button" onclick="selectLocation('その他')" class="loc-btn py-2 text-sm bg-gray-50 border border-gray-200 rounded-xl hover:bg-emerald-50 hover:border-emerald-300 transition text-center font-medium">その他</button>
+                    </div>
+                    <!-- カスタム場所入力 -->
+                    <input type="text" id="customLocation" placeholder="具体的な場所を入力（例：廊下の収納内、下駄箱の扉など）" class="hidden mt-3.5 w-full px-3.5 py-2.5 border border-gray-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition font-medium">
+                </div>
+
+                <!-- 写真添付 -->
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">不具合箇所の写真</label>
+                    <div class="flex flex-col sm:flex-row gap-4 items-start">
+                        <!-- 写真アップロードボタン -->
+                        <label class="w-full sm:w-auto flex flex-col items-center justify-center px-6 py-6 bg-emerald-50/20 rounded-2xl border-2 border-dashed border-emerald-300 cursor-pointer hover:border-emerald-500 hover:bg-emerald-50/40 transition text-center group shrink-0">
+                            <i class="fa-solid fa-camera text-3xl text-emerald-500/70 group-hover:text-emerald-600 group-hover:scale-110 transition-all mb-2"></i>
+                            <span class="text-sm font-bold text-gray-700 group-hover:text-emerald-700 transition">写真を撮影・選択</span>
+                            <span class="text-[10px] text-gray-400 mt-1">スマホはカメラが起動します</span>
+                            <input type="file" id="photoInput" accept="image/*" capture="environment" class="hidden" onchange="previewImage(this)">
+                        </label>
+
+                        <!-- プレビューエリア -->
+                        <div id="imagePreviewContainer" class="hidden relative w-32 h-32 rounded-2xl overflow-hidden border border-emerald-200 bg-gray-50 shadow-inner group">
+                            <img id="imagePreview" src="" alt="プレビュー" class="w-full h-full object-cover">
+                            <button type="button" onclick="clearSelectedImage()" class="absolute top-1.5 right-1.5 bg-red-500/90 hover:bg-red-600 text-white rounded-full w-6 h-6 flex items-center justify-center shadow-md transition">
+                                <i class="fa-solid fa-xmark text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 詳細メモ -->
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1.5">
+                        不具合の詳細状況
+                    </label>
+                    <textarea id="issueDetail" rows="3" placeholder="不具合の具体的な内容を教えてください。&#13;&#10;例：フローリングに約3cmの凹み傷あり。&#13;&#10;例：クロス（壁紙）の剥がれと黒ずみ汚れ。" class="w-full px-3.5 py-2.5 bg-gray-50/50 border border-gray-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:bg-white focus:border-emerald-500 outline-none transition font-medium"></textarea>
+                </div>
+
+                <!-- 登録ボタン -->
+                <div class="pt-2">
+                    <button type="button" onclick="addIssueToList()" class="w-full sm:w-auto px-6 py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all duration-150 flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-circle-plus"></i>
+                        <span>不具合をリストに追加する</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 登録済み不具合リスト -->
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 mb-6">
+            <h3 class="text-lg font-bold text-gray-800 border-b border-gray-100 pb-3 mb-4 flex items-center justify-between">
+                <span class="flex items-center gap-2">
+                    <i class="fa-solid fa-list-check text-emerald-500"></i>
+                    <span>3. 登録された不具合一覧</span>
+                </span>
+                <span class="text-xs bg-emerald-50 text-emerald-800 px-3 py-1 rounded-full font-bold border border-emerald-100" id="listCounter">合計：0件</span>
+            </h3>
+
+            <!-- 空状態の表示 -->
+            <div id="emptyListMessage" class="py-12 text-center text-gray-400">
+                <div class="mb-4">
+                    <!-- 簡単なチェックシートとお部屋のイラスト風のSVG -->
+                    <svg class="w-16 h-16 mx-auto text-emerald-100" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="14" y="8" width="36" height="48" rx="4" fill="none" stroke="#a7f3d0" stroke-width="3"/>
+                        <line x1="22" y1="20" x2="42" y2="20" stroke="#a7f3d0" stroke-width="3" stroke-linecap="round"/>
+                        <line x1="22" y1="32" x2="36" y2="32" stroke="#a7f3d0" stroke-width="3" stroke-linecap="round"/>
+                        <line x1="22" y1="44" x2="42" y2="44" stroke="#a7f3d0" stroke-width="3" stroke-linecap="round"/>
+                        <circle cx="42" cy="32" r="5" fill="#10b981" />
+                    </svg>
+                </div>
+                <p class="text-sm font-bold text-gray-500">現在、登録されている傷や不具合はありません。</p>
+                <p class="text-xs text-gray-400 mt-1.5">上のフォームから不具合の内容を入力して追加してください。</p>
+            </div>
+
+            <!-- リスト本体 -->
+            <div id="issueList" class="space-y-4 hidden">
+                <!-- 動的に不具合カードが挿入されます -->
+            </div>
+        </div>
+
+        <!-- 送信アクションエリア -->
+        <div class="text-center relative">
+            <button type="button" onclick="generateReport()" class="w-full md:w-auto px-12 py-4 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold text-lg rounded-2xl shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-center gap-2.5 mx-auto">
+                <i class="fa-solid fa-paper-plane"></i>
+                <span>報告メールを作成する</span>
+            </button>
+            <p class="text-xs text-gray-500 mt-3.5 font-medium flex items-center justify-center gap-1">
+                <i class="fa-solid fa-circle-info"></i>
+                メール下書きが起動します。
+            </p>
+        </div>
+    </main>
+
+    <!-- メール送信案内モーダル -->
+    <div id="mailModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-gray-100 transform scale-95 opacity-0 transition-all duration-300" id="modalContent">
+            <div class="flex items-start justify-between border-b border-gray-100 pb-3 mb-4">
+                <h3 class="text-lg font-bold text-gray-800 flex items-center gap-2">
+                    <i class="fa-solid fa-envelope-circle-check text-emerald-500 text-xl"></i>
+                    <span>報告メールのご準備完了！</span>
+                </h3>
+                <button onclick="closeModal()" class="text-gray-400 hover:text-gray-600 transition p-1">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+
+            <div class="space-y-4">
+                <div class="bg-amber-50 rounded-2xl p-4 border border-amber-200/60 flex items-start gap-3">
+                    <i class="fa-solid fa-circle-exclamation text-amber-500 text-lg mt-0.5 shrink-0"></i>
+                    <div class="space-y-1">
+                        <h4 class="text-xs font-bold text-amber-900">
+                            【最重要】メール送信時のご注意
+                        </h4>
+                        <ul class="text-xs text-amber-800 list-disc list-inside space-y-1 font-medium">
+                            <li><strong class="text-red-600">件名は絶対に書き換えず</strong>、そのまま送信してください。</li>
+                            <li>メールの仕様上、<strong class="text-emerald-700">写真は自動添付されません。</strong></li>
+                            <li>メール起動後、ご自身のアルバムから<strong>撮影した写真を手動で添付</strong>して送信してください。</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 件名プレビュー -->
+                <div>
+                    <span class="block text-xs font-bold text-gray-500 mb-1.5 flex items-center gap-1">
+                        <i class="fa-solid fa-heading"></i> 生成されたメール件名
+                    </span>
+                    <div class="bg-gray-100 p-3 rounded-xl border border-gray-200 text-xs font-bold select-all text-gray-700" id="mailSubjectPreview">
+                        <!-- JSで挿入 -->
+                    </div>
+                </div>
+
+                <!-- 本文テキストコピーエリア -->
+                <div>
+                    <div class="flex justify-between items-center mb-1.5">
+                        <span class="text-xs font-bold text-gray-500 flex items-center gap-1">
+                            <i class="fa-solid fa-align-left"></i> 報告内容テキスト
+                        </span>
+                        <button onclick="copyMailBody()" class="text-xs text-emerald-600 hover:text-emerald-700 font-bold flex items-center gap-1.5 bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200/60 transition">
+                            <i class="fa-regular fa-copy"></i>
+                            <span id="copyBtnText">コピーする</span>
+                        </button>
+                    </div>
+                    <textarea id="mailBodyPreview" rows="6" class="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl text-xs outline-none focus:ring-1 focus:ring-emerald-500 text-gray-600 leading-relaxed" readonly></textarea>
+                </div>
+            </div>
+
+            <!-- メールアプリ起動リンク -->
+            <div class="mt-6 flex flex-col sm:flex-row gap-3">
+                <button onclick="closeModal()" class="w-full sm:w-1/3 px-4 py-3 border border-gray-200 text-gray-500 font-bold rounded-xl hover:bg-gray-50 transition text-sm">
+                    閉じる
+                </button>
+                <a id="launchMailBtn" href="#" onclick="onMailSent()" class="w-full sm:w-2/3 px-4 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-md hover:shadow-lg transition text-sm text-center flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    <span>メールアプリを起動</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- シンプルなトーストメッセージ通知 -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-gray-900/95 backdrop-blur-sm text-white px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-2.5 text-sm font-medium opacity-0 pointer-events-none transition-all duration-300 z-50">
+        <i class="fa-solid fa-check text-emerald-400" id="toastIcon"></i>
+        <span id="toastMessage">メッセージ</span>
+    </div>
+
+    <!-- JavaScript ロジック -->
+    <script>
+        let issueItems = [];
+        let selectedLocation = '';
+        let selectedPhotoBase64 = '';
+
+        // 固定の送信先メールアドレスを設定 (画面非表示・システム的にはこの宛先に送ります)
+        const destEmailAddress = "s-gotoh@keishome.co.jp";
+
+        // 場所選択
+        function selectLocation(loc) {
+            selectedLocation = loc;
+            
+            // ボタンのアクティブ表現の切り替え
+            const buttons = document.querySelectorAll('.loc-btn');
+            buttons.forEach(btn => {
+                if (btn.textContent === loc) {
+                    btn.classList.remove('bg-gray-50', 'border-gray-200', 'text-gray-800');
+                    btn.classList.add('bg-emerald-500', 'border-emerald-500', 'text-white', 'shadow-md');
+                } else {
+                    btn.classList.add('bg-gray-50', 'border-gray-200', 'text-gray-800');
+                    btn.classList.remove('bg-emerald-500', 'border-emerald-500', 'text-white', 'shadow-md');
+                }
+            });
+
+            // その他が選択されたらカスタム場所入力を表示
+            const customInput = document.getElementById('customLocation');
+            if (loc === 'その他') {
+                customInput.classList.remove('hidden');
+                customInput.add('fade-in');
+                customInput.focus();
+            } else {
+                customInput.classList.add('hidden');
+                customInput.value = '';
+            }
+        }
+
+        // 画像選択時のプレビュー
+        function previewImage(input) {
+            const file = input.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    selectedPhotoBase64 = e.target.result;
+                    document.getElementById('imagePreview').src = selectedPhotoBase64;
+                    document.getElementById('imagePreviewContainer').classList.remove('hidden');
+                    document.getElementById('imagePreviewContainer').classList.add('fade-in');
+                    showToast('写真をセットしました', 'fa-image', 'text-emerald-400');
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // 画像クリア
+        function clearSelectedImage() {
+            selectedPhotoBase64 = '';
+            document.getElementById('photoInput').value = '';
+            document.getElementById('imagePreviewContainer').classList.add('hidden');
+            document.getElementById('imagePreview').src = '';
+            showToast('写真を消去しました', 'fa-trash', 'text-red-400');
+        }
+
+        // 不具合をリストに追加
+        function addIssueToList() {
+            let locationName = selectedLocation;
+            if (selectedLocation === 'その他') {
+                const customVal = document.getElementById('customLocation').value.trim();
+                if (customVal) {
+                    locationName = `その他（${customVal}）`;
+                } else {
+                    locationName = 'その他';
+                }
+            }
+
+            if (!locationName) {
+                showToast('不具合の場所を選択してください。', 'fa-circle-exclamation', 'text-amber-400');
+                return;
+            }
+
+            const detail = document.getElementById('issueDetail').value.trim();
+            if (!detail) {
+                showToast('不具合の詳細状況を入力してください。', 'fa-circle-exclamation', 'text-amber-400');
+                return;
+            }
+
+            // 新しい不具合データを作成
+            const item = {
+                id: Date.now(),
+                location: locationName,
+                detail: detail,
+                photo: selectedPhotoBase64
+            };
+
+            issueItems.push(item);
+            renderIssueList();
+
+            // フォームのクリア
+            document.getElementById('issueDetail').value = '';
+            clearSelectedImage();
+            
+            // 場所選択の解除
+            selectedLocation = '';
+            const buttons = document.querySelectorAll('.loc-btn');
+            buttons.forEach(btn => {
+                btn.classList.add('bg-gray-50', 'border-gray-200', 'text-gray-800');
+                btn.classList.remove('bg-emerald-500', 'border-emerald-500', 'text-white', 'shadow-md');
+            });
+            document.getElementById('customLocation').classList.add('hidden');
+            document.getElementById('customLocation').value = '';
+
+            showToast('不具合リストに追加しました！', 'fa-circle-check', 'text-emerald-400');
+        }
+
+        // リストの削除
+        function removeIssueItem(id) {
+            issueItems = issueItems.filter(item => item.id !== id);
+            renderIssueList();
+            showToast('リストから削除しました', 'fa-trash-can', 'text-amber-400');
+        }
+
+        // 登録リストのレンダリング
+        function renderIssueList() {
+            const listDiv = document.getElementById('issueList');
+            const emptyDiv = document.getElementById('emptyListMessage');
+            const counterSpan = document.getElementById('listCounter');
+
+            counterSpan.textContent = `合計：${issueItems.length}件`;
+
+            if (issueItems.length === 0) {
+                listDiv.classList.add('hidden');
+                emptyDiv.classList.remove('hidden');
+                return;
+            }
+
+            listDiv.classList.remove('hidden');
+            emptyDiv.classList.add('hidden');
+
+            listDiv.innerHTML = '';
+            issueItems.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = "flex gap-4 p-4 bg-gray-50 rounded-2xl border border-gray-200 items-start hover:border-emerald-300 transition relative fade-in shadow-sm";
+                
+                let imgHtml = '';
+                if (item.photo) {
+                    imgHtml = `<img src="${item.photo}" class="w-16 h-16 object-cover rounded-xl border border-gray-200 shrink-0 shadow-inner">`;
+                } else {
+                    imgHtml = `
+                    <div class="w-16 h-16 bg-gray-200 rounded-xl flex flex-col items-center justify-center text-gray-400 shrink-0 border border-gray-300">
+                        <i class="fa-solid fa-image text-lg"></i>
+                        <span class="text-[9px] mt-0.5 font-bold">写真なし</span>
+                    </div>`;
+                }
+
+                card.innerHTML = `
+                    <span class="bg-emerald-600 text-white font-bold w-6 h-6 rounded-full flex items-center justify-center text-xs shrink-0 mt-0.5 shadow-sm">${index + 1}</span>
+                    ${imgHtml}
+                    <div class="flex-1 min-w-0 pr-6">
+                        <span class="inline-block text-xs font-bold text-emerald-800 bg-emerald-50 px-2.5 py-0.5 rounded-lg border border-emerald-200/60 mb-1.5">${item.location}</span>
+                        <p class="text-sm text-gray-700 font-semibold whitespace-pre-wrap leading-relaxed">${item.detail}</p>
+                    </div>
+                    <button type="button" onclick="removeIssueItem(${item.id})" class="text-gray-400 hover:text-red-500 p-2 transition absolute top-2 right-2">
+                        <i class="fa-solid fa-trash-can"></i>
+                    </button>
+                `;
+                listDiv.appendChild(card);
+            });
+        }
+
+        // トースト通知の表示
+        function showToast(message, iconClass = 'fa-check', iconColorClass = 'text-emerald-400') {
+            const toast = document.getElementById('toast');
+            const msgSpan = document.getElementById('toastMessage');
+            const icon = document.getElementById('toastIcon');
+
+            msgSpan.textContent = message;
+            icon.className = `fa-solid ${iconClass} ${iconColorClass}`;
+
+            toast.classList.remove('opacity-0', 'pointer-events-none');
+            toast.classList.add('opacity-100');
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'pointer-events-none');
+                toast.classList.remove('opacity-100');
+            }, 2500);
+        }
+
+        // 報告データの生成・モーダルオープン
+        function generateReport() {
+            const propName = document.getElementById('propName').value.trim();
+            const roomNo = document.getElementById('roomNo').value.trim();
+            const contractor = document.getElementById('contractor').value.trim();
+
+            if (!propName || !roomNo || !contractor) {
+                showToast('物件名、号室、ご契約者名は必須入力です。', 'fa-triangle-exclamation', 'text-red-400');
+                return;
+            }
+
+            if (issueItems.length === 0) {
+                showToast('不具合が1件も追加されていません。', 'fa-triangle-exclamation', 'text-amber-400');
+                return;
+            }
+
+            // 送信先メールアドレス（s-gotoh@keishome.co.jp 固定）
+            const destEmail = destEmailAddress;
+
+            // 件名
+            const mailSubject = `【入居時室内傷等確認】${propName}_${roomNo}号室_${contractor}`;
+
+            // 本文
+            let mailBody = `株式会社ケイズホーム 御中
+管理担当者 様
+
+お世話になっております。
+本日、新しく入居いたしました室内の傷・汚れ・不具合箇所について確認いたしました。
+確認シートを通じて、下記の通りご報告いたします。
+
+■ ご入居物件・契約者情報
+・物件名：${propName}
+・号室　：${roomNo}号室
+・契約者：${contractor} 様
+
+■ 傷・不具合の状況確認リスト (合計 ${issueItems.length} 件)
+`;
+
+            issueItems.forEach((item, index) => {
+                mailBody += `----------------------------------------
+[No.${index + 1}]
+・発見場所: ${item.location}
+・不具合内容: ${item.detail}
+※本メールに添付の「写真${index + 1}」をご参照ください。
+`;
+            });
+
+            mailBody += `----------------------------------------
+
+※撮影いたしました写真は本メールに添付の上、送信させていただきます。
+お手数ですが、ご確認のほどよろしくお願い申し上げます。
+`;
+
+            // モーダルへ設定
+            document.getElementById('mailSubjectPreview').textContent = mailSubject;
+            document.getElementById('mailBodyPreview').value = mailBody;
+
+            // mailtoの生成
+            const escapedSubject = encodeURIComponent(mailSubject);
+            const escapedBody = encodeURIComponent(mailBody);
+            const mailtoUrl = `mailto:${destEmail}?subject=${escapedSubject}&body=${escapedBody}`;
+            
+            document.getElementById('launchMailBtn').href = mailtoUrl;
+
+            // モーダルの表示
+            const modal = document.getElementById('mailModal');
+            const content = document.getElementById('modalContent');
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                content.classList.remove('scale-95', 'opacity-0');
+                content.classList.add('scale-100', 'opacity-100');
+            }, 10);
+        }
+
+        // モーダルを閉じる
+        function closeModal() {
+            const modal = document.getElementById('mailModal');
+            const content = document.getElementById('modalContent');
+            content.classList.remove('scale-100', 'opacity-100');
+            content.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 200);
+        }
+
+        // 本文のクリップボードへのコピー
+        function copyMailBody() {
+            const textarea = document.getElementById('mailBodyPreview');
+            textarea.select();
+            
+            try {
+                document.execCommand('copy');
+                const btnText = document.getElementById('copyBtnText');
+                btnText.textContent = "コピー完了！";
+                setTimeout(() => {
+                    btnText.textContent = "コピーする";
+                }, 2000);
+                showToast('本文をコピーしました！', 'fa-copy', 'text-emerald-400');
+            } catch (err) {
+                showToast('コピーに失敗しました。', 'fa-xmark', 'text-red-400');
+            }
+        }
+
+        // メール起動の通知
+        function onMailSent() {
+            closeModal();
+            showToast('メールソフトを起動しました！写真を忘れずに添付してください。', 'fa-envelope', 'text-emerald-400');
+        }
+    </script>
+</body>
+</html>
